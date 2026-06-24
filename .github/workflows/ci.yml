@@ -36,7 +36,7 @@ jobs:
           --results-directory ./coverage
 
       # Upload coverage reports as a CI artifact (informational; does not gate the build).
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-report
