@@ -1,0 +1,28 @@
+Captured output of: dotnet run --project src/AgenticWorkflow.Demo
+Run date: 2026-06-24
+Environment: Windows 11, .NET 8 (SDK 10.0.300-preview)
+
+Path 1 runs without any API key and demonstrates three things:
+  - Forgetting IHumanGate causes an InvalidOperationException at DI resolve time (fail-fast).
+  - The happy-path and redraft-path traces are deterministic using the canned clients.
+  - The human-rejected path reaches RejectedByHuman and emits nothing.
+
+Path 2 uses a live Azure OpenAI deployment. It shows the MAF ApprovalRequiredAIFunction
+wrapping a tool so the model must pause for human approval before invoking it, contrasted
+with the same tool left unwrapped (auto-invoked, no pause).
+
+---
+
+== Two approaches to approval / Duas abordagens de aprovação ==
+
+Path 1 — structural gate (DI fail-fast), keyless
+  forgot the gate -> throws at resolve (InvalidOperationException) — cannot auto-approve
+  with gate (happy path) -> Emitted  (research: 3 precedentes -> draft: tentativa 1 (attempt 1) -> review: aprovado (attempt 1) -> humangate: aprovado -> emitted: emitido)
+  with gate (redraft)    -> Emitted  (research: 3 precedentes -> draft: tentativa 1 (attempt 1) -> review: revisar (1 pendência) [invariante: sem citação] (attempt 1) -> draft: tentativa 2 (attempt 2) -> review: aprovado (attempt 2) -> humangate: aprovado -> emitted: emitido)
+    draft attempts: 2
+  with gate (rejected)   -> RejectedByHuman  (research: 3 precedentes -> draft: tentativa 1 (attempt 1) -> review: aprovado (attempt 1) -> humangate: rejeitado -> rejected: rejeitado pelo humano)
+
+Path 2 — MAF ApprovalRequiredAIFunction (opt-in per tool), runtime
+  approval requested for the sensitive tool -> approving
+  wrapped (always_require) -> approvalRequested=True
+  forgotten (no wrap)      -> approvalRequested=False  (emitted with no pause)

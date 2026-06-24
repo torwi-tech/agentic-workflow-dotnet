@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Isolated dependency-boundary project: the Microsoft Agent Framework lives here only, so the keyless
+       core (AgenticWorkflow) stays untouched. This project demonstrates the framework's opt-in, per-tool
+       human approval (ApprovalRequiredAIFunction) for the side-by-side comparison in docs/comparacao-gates.md. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" />
+    <PackageReference Include="Azure.AI.OpenAI" />
+  </ItemGroup>
+
+</Project>

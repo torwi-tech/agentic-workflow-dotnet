@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+secrets.json
+*.env
+.env
+TestResults/
+*.trx
+
+# Local secrets / agent notes (never commit)
+appsettings.*.local.json
+CLAUDE.md

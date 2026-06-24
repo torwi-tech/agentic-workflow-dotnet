@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Core (keyless): the deterministic suite that gates merges.
+      - run: dotnet restore tests/AgenticWorkflow.Tests/AgenticWorkflow.Tests.csproj
+      - run: dotnet build tests/AgenticWorkflow.Tests/AgenticWorkflow.Tests.csproj -c Release --no-restore
+      - run: >
+          dotnet test tests/AgenticWorkflow.Tests/AgenticWorkflow.Tests.csproj
+          -c Release --no-build
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./coverage
+
+      # MAF comparison path: proves the Microsoft Agent Framework code compiles in CI. The approval tests are
+      # key-gated and skip here -- appsettings.secrets.local.json is gitignored and never present in CI.
+      - run: dotnet restore tests/AgenticWorkflow.Maf.Tests/AgenticWorkflow.Maf.Tests.csproj
+      - run: dotnet build tests/AgenticWorkflow.Maf.Tests/AgenticWorkflow.Maf.Tests.csproj -c Release --no-restore
+      - run: >
+          dotnet test tests/AgenticWorkflow.Maf.Tests/AgenticWorkflow.Maf.Tests.csproj
+          -c Release --no-build
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./coverage
+
+      # Upload coverage reports as a CI artifact (informational; does not gate the build).
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: ./coverage/**/coverage.cobertura.xml
+          if-no-files-found: warn

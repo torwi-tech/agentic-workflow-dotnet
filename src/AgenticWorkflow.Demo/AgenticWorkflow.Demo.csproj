@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AgenticWorkflow\AgenticWorkflow.csproj" />
+    <ProjectReference Include="..\AgenticWorkflow.Maf\AgenticWorkflow.Maf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- For the fail-fast demonstration: resolving the Supervisor without an IHumanGate throws. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgenticWorkflow.Demo/AgenticWorkflow.Demo.csproj" />
+    <Project Path="src/AgenticWorkflow/AgenticWorkflow.csproj" />
+    <Project Path="src/AgenticWorkflow.Maf/AgenticWorkflow.Maf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgenticWorkflow.Tests/AgenticWorkflow.Tests.csproj" />
+    <Project Path="tests/AgenticWorkflow.Maf.Tests/AgenticWorkflow.Maf.Tests.csproj" />
+  </Folder>
+</Solution>
