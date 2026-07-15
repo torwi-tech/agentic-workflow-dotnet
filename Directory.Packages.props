@@ -7,7 +7,7 @@
     <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="10.7.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.9" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.9" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.10" />
 
     <!-- Microsoft Agent Framework (GA) — used only by the isolated AgenticWorkflow.Maf project,
          which demonstrates the framework's opt-in, per-tool HITL approval path for comparison. -->
