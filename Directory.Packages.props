@@ -11,8 +11,8 @@
 
     <!-- Microsoft Agent Framework (GA) — used only by the isolated AgenticWorkflow.Maf project,
          which demonstrates the framework's opt-in, per-tool HITL approval path for comparison. -->
-    <PackageVersion Include="Microsoft.Agents.AI" Version="1.10.0" />
-    <PackageVersion Include="Microsoft.Agents.AI.OpenAI" Version="1.10.0" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.19.0" />
+    <PackageVersion Include="Microsoft.Agents.AI.OpenAI" Version="1.19.0" />
     <PackageVersion Include="Azure.AI.OpenAI" Version="2.9.0-beta.1" />
 
     <!-- Test -->
